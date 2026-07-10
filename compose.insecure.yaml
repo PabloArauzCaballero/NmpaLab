@@ -1,0 +1,22 @@
+# Este archivo es un override didáctico. NO representa una configuración de producción.
+services:
+  api:
+    ports:
+      - "${API_PUBLIC_PORT:-3000}:3000"
+    networks:
+      - edge
+      - internal
+
+  postgres:
+    ports:
+      - "${POSTGRES_PUBLIC_PORT:-5432}:5432"
+    networks:
+      - edge
+      - internal
+
+  redis:
+    ports:
+      - "${REDIS_PUBLIC_PORT:-6379}:6379"
+    networks:
+      - edge
+      - internal

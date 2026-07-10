@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "Nmap Nest Lab",
+    "description": "Peticiones locales para acompañar la demostración de Nmap y seguridad web.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "https://localhost:8443"}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/health"}
+    },
+    {
+      "name": "Puertos comunes",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/demo/ports"}
+    },
+    {
+      "name": "Estado de infraestructura",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/infrastructure/status"}
+    },
+    {
+      "name": "Echo válido",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"message\": \"Hola desde Postman\"\n}"},
+        "url": "{{baseUrl}}/api/demo/echo"
+      }
+    }
+  ]
+}
